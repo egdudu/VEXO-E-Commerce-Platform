@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0f0f1a;
+  overflow: hidden;
+}
+
+/* ===== Animated Background Glow ===== */
+.bg-glow, .bg-glow2 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(120px);
+  animation: float 6s infinite ease-in-out;
+}
+
+.bg-glow {
+  background: #ff2e7a;
+  top: -100px;
+  left: -100px;
+}
+
+.bg-glow2 {
+  background: #6c63ff;
+  bottom: -100px;
+  right: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(30px); }
+}
+
+/* ===== Main Container ===== */
+.container {
+  z-index: 10;
+}
+
+.card {
+  width: 850px;
+  height: 500px;
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 40px rgba(255, 46, 122, 0.3);
+}
+
+/* ===== LOGIN SIDE ===== */
+.login-box {
+  flex: 1;
+  padding: 60px;
+  color: white;
+}
+
+.login-box h2 {
+  font-size: 32px;
+}
+
+.sub {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 30px;
+}
+
+/* INPUTS */
+.input-box {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  outline: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.input-box label {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: rgba(255,255,255,0.5);
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+/* animation label */
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+  top: -15px;
+  font-size: 12px;
+  color: #ff2e7a;
+}
+
+/* input glow */
+.input-box input:focus {
+  border-bottom: 2px solid #ff2e7a;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ff2e7a, #6c63ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 46, 122, 0.6);
+}
+
+/* bottom text */
+.bottom-text {
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.bottom-text a {
+  color: #ff2e7a;
+  text-decoration: none;
+}
+
+/* ===== RIGHT SIDE ===== */
+.welcome-box {
+  flex: 1;
+  background: linear-gradient(135deg, #ff2e7a, #6c63ff);
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.welcome-box h1 {
+  font-size: 40px;
+  animation: slide 1s ease;
+}
+
+.welcome-box p {
+  margin-top: 20px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* animated circle */
+.circle {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  bottom: 40px;
+  right: 40px;
+  animation: float 4s infinite ease-in-out;
+}
+
+@keyframes slide {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
